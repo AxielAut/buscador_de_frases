@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+build/
+dist/
+deployment/
+.env
+*.jks
+*.keystore
+*.db

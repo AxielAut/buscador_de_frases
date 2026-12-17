@@ -20,6 +20,7 @@ class Sqlite3Recipe(Recipe):
             '--enable-fts5',
         }
         with current_directory(build_dir):
+            print("SQLite configure arguments: {}".format(" ".join(config_args)))
             configure = sh.Command('./configure')
             shprint(configure, *config_args, _env=env)
             shprint(sh.make, '-j', str(cpu_count()), _env=env)

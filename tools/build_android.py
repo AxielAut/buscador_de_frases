@@ -94,11 +94,24 @@ def main():
 {INITIALIZE_MARKER}
         import re
         _android_spec_path = config.project_dir / "buildozer.spec"
-        with _android_spec_path.open("a", encoding="utf-8") as _spec_file:
-            _spec_file.write("\\nandroid.skip_update = True\\n")
         _android_spec = _android_spec_path.read_text(encoding="utf-8")
-        if not re.search(r"(?m)^\\s*android\\.skip_update\\s*=\\s*True\\s*$", _android_spec):
-            raise RuntimeError("[android-build] Could not disable Buildozer SDK updates.")
+        _android_spec, _app_section_count = re.subn(
+            r"(?m)^\\[app\\]\\s*$",
+            "[app]\\nandroid.skip_update = True",
+            _android_spec,
+            count=1,
+        )
+        if _app_section_count != 1:
+            raise RuntimeError("[android-build] Could not locate the [app] section in buildozer.spec.")
+        _android_spec_path.write_text(_android_spec, encoding="utf-8")
+        _android_app_section = re.search(
+            r"(?ms)^\\[app\\]\\s*\\n(.*?)(?=^\\[|\\Z)", _android_spec
+        )
+        if not _android_app_section or not re.search(
+            r"(?m)^\\s*android\\.skip_update\\s*=\\s*True\\s*$",
+            _android_app_section.group(1),
+        ):
+            raise RuntimeError("[android-build] android.skip_update is missing from [app].")
         _android_requirements = re.search(
             r"(?m)^\\s*requirements\\s*=\\s*([^\\r\\n]+)", _android_spec
         )

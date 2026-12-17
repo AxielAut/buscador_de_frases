@@ -29,7 +29,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            autoconf automake build-essential cmake git libffi-dev libltdl-dev \
+            autoconf automake build-essential cmake git libdouble-conversion3 \
+            libffi-dev libltdl-dev \
             libncurses-dev libssl-dev libtool libtinfo6 pkg-config unzip zip \
             zlib1g-dev
 

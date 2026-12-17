@@ -93,7 +93,12 @@ def main():
     spec_verification = f"""\
 {INITIALIZE_MARKER}
         import re
-        _android_spec = (config.project_dir / "buildozer.spec").read_text(encoding="utf-8")
+        _android_spec_path = config.project_dir / "buildozer.spec"
+        with _android_spec_path.open("a", encoding="utf-8") as _spec_file:
+            _spec_file.write("\\nandroid.skip_update = True\\n")
+        _android_spec = _android_spec_path.read_text(encoding="utf-8")
+        if not re.search(r"(?m)^\\s*android\\.skip_update\\s*=\\s*True\\s*$", _android_spec):
+            raise RuntimeError("[android-build] Could not disable Buildozer SDK updates.")
         _android_requirements = re.search(
             r"(?m)^\\s*requirements\\s*=\\s*([^\\r\\n]+)", _android_spec
         )

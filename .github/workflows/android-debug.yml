@@ -46,9 +46,10 @@ jobs:
         run: |
           set -o pipefail
           {
-            python -m pip install -r requirements.txt qtpip
+            python -m pip install -r requirements.txt PySide6==6.12.1
             python -m pip install -r "$(python -c 'import PySide6, pathlib; print(pathlib.Path(PySide6.__file__).parent / "scripts/requirements-android.txt")')"
-            qtpip download PySide6 --android --arch aarch64
+            curl -fL --retry 3 -O https://download.qt.io/official_releases/QtForPython/pyside6/pyside6-6.12.1-6.12.1-cp310-abi3-android_aarch64.whl
+            curl -fL --retry 3 -O https://download.qt.io/official_releases/QtForPython/shiboken6/shiboken6-6.12.1-6.12.1-cp310-abi3-android_aarch64.whl
             python tools/build_android.py
             grep -E 'SQLite configure arguments:.*--enable-fts5' build.log
             mkdir -p bin

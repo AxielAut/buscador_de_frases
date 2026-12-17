@@ -46,7 +46,7 @@ def main():
     pyside_wheels = [p for p in wheels if p.name.lower().startswith("pyside6-")]
     shiboken_wheels = [p for p in wheels if p.name.lower().startswith("shiboken6-")]
     if len(pyside_wheels) != 1 or len(shiboken_wheels) != 1:
-        fail("Expected exactly one Android PySide6 and shiboken6 wheel from qtpip.")
+        fail("Expected one downloaded Android PySide6 wheel and one shiboken6 wheel.")
 
     try:
         from PySide6.scripts import pyside_tool
